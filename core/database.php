@@ -6,7 +6,7 @@ class Database {
     public function __construct() {
         try {
             // Create the PDO connection
-           $this->connection = new PDO("mysql:host=localhost;dbname=a215521;charset=utf8mb4", "root", "");
+           $this->connection = new PDO("mysql:host=lrgs.ftsm.ukm.my;dbname=a215521", "a215521", "cuteorangespider");
             $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             // Handle connection errors gracefully
