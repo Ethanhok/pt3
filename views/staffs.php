@@ -22,28 +22,40 @@
             </div>
         </div>
 
-        <form method="post" action="<?= BASE_URL ?>staffcontroller/save">
+       <form method="post" action="<?= BASE_URL ?>staffcontroller/save" class="needs-validation" novalidate>
             <div class="row g-3 mb-4">
                 <div class="col">
                     <label class="form-label">Staff ID *</label>
                     <input type="text" name="fld_staff_num" id="fld_staff_num" class="form-control" placeholder="Enter Staff ID"
                            value="<?= @$staff['fld_staff_num'] ?>"
                            <?= isset($staff) ? "readonly" : "" ?> required>
+                    <div class="invalid-feedback">
+                        Please enter the Staff ID.
+                    </div>
                 </div>
-                <div class="col">
+               <div class="col">
                     <label class="form-label">Name *</label>
                     <input type="text" name="fld_staff_name" id="fld_staff_name" class="form-control" placeholder="Enter Staff Name"
                            value="<?= @$staff['fld_staff_name'] ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Staff Name.
+                    </div>
                 </div>
                 <div class="col">
                     <label class="form-label">Phone Number *</label>
                     <input type="text" name="fld_staff_phone" id="fld_staff_phone" class="form-control" placeholder="Enter Phone Number"
                            value="<?= @$staff['fld_staff_phone'] ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Phone Number.
+                    </div>
                 </div>
                 <div class="col">
                     <label class="form-label">Email Address *</label>
                     <input type="email" name="fld_staff_email" id="fld_staff_email" class="form-control" placeholder="Enter Email Address"
                            value="<?= @$staff['fld_staff_email'] ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a valid Email Address.
+                    </div>
                 </div>
             </div>
             <button type="submit" class="btn btn-primary">

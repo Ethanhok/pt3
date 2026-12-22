@@ -19,10 +19,10 @@
             </div>
         </div>
 
-        <?php if(isset($acustomer)): ?>
-            <form action="<?= BASE_URL ?>customercontroller/update" method="post">
+       <?php if(isset($acustomer)): ?>
+            <form action="<?= BASE_URL ?>customercontroller/update" method="post" class="needs-validation" novalidate>
         <?php else: ?>
-            <form action="<?= BASE_URL ?>customercontroller/save" method="post">
+            <form action="<?= BASE_URL ?>customercontroller/save" method="post" class="needs-validation" novalidate>
         <?php endif; ?>
 
             <div class="row g-3 mb-3">
@@ -37,7 +37,11 @@
                         value="<?= isset($acustomer) ? $acustomer['fld_customer_num'] : '' ?>"
                         <?php if(isset($acustomer)) echo " readonly"; ?>
                         required
-                    >
+                     >
+                        <div class="invalid-feedback">
+                        Please enter the Customer ID.
+                        </div>
+                   
                 </div>
                 <div class="col">
                     <label class="form-label">Name *</label>
@@ -50,7 +54,11 @@
                         value="<?= isset($acustomer) ? $acustomer['fld_customer_name'] : '' ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please enter the Customer Name.
+                    </div>
                 </div>
+
                 <div class="col">
                     <label class="form-label">Gender *</label>
                     <select name="fld_customer_gender" id="customer_gender" class="form-control" required>
@@ -58,7 +66,11 @@
                         <option value="Male" <?= (isset($acustomer) && $acustomer['fld_customer_gender'] == 'Male') ? 'selected' : '' ?>>Male</option>
                         <option value="Female" <?= (isset($acustomer) && $acustomer['fld_customer_gender'] == 'Female') ? 'selected' : '' ?>>Female</option>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a gender.
+                    </div>
                 </div>
+
                 <div class="col">
                     <label class="form-label">Phone Number *</label>
                     <input 
@@ -70,10 +82,14 @@
                         value="<?= isset($acustomer) ? $acustomer['fld_customer_phone'] : '' ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please enter the Phone Number.
+                    </div>
                 </div>
+
             </div>
-            <div class="row g-3 mb-4">
-                <div class="col">
+
+            <div class="col">
                     <label class="form-label">Register Date *</label>
                     <input 
                         type="date" 
@@ -83,9 +99,11 @@
                         value="<?= isset($acustomer) ? $acustomer['fld_register_date'] : '' ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please select a register date.
+                    </div>
                 </div>
-            </div>
-
+                
             <?php if(isset($acustomer)): ?>
                 <button type="submit" class="btn btn-warning text-dark"><i class="bi bi-pencil-square me-1"></i> Update</button>
             <?php else: ?>

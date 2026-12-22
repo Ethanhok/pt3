@@ -35,21 +35,27 @@ ob_start();
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_num" type="text" class="form-control" placeholder="Enter Product ID"
-                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>">
+                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID"
+                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Product ID.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Product Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name"
                         value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_name']) : ''; ?>" required>
-
+                    <div class="invalid-feedback">
+                        Please enter the Product Name.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Unit Price (RM) <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price"
-                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_price']) : ''; ?>" required min="0">
-
-
+                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_price']) : ''; ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">
+                        Please enter a valid price (0 or more).
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
@@ -60,27 +66,37 @@ ob_start();
                             The CACAO BAR
                         </option>
                     </select>
-
+                    <div class="invalid-feedback">
+                        Please select a brand.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="weight" class="form-label">Weight (KG) <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_weight" id="weight" type="number" class="form-control" placeholder="Enter Weight"
-                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_weight']) : ''; ?>" required min="0">
-
+                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_weight']) : ''; ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">
+                        Please enter a valid weight (0 or more).
+                    </div>
                 </div>
 
                 <div class="col-md-3">
-                    <label for="year" class="form-label">Date of manufacture<span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_year" type="date" class="form-control"
-                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_year']) : ''; ?>">
+                    <label for="year" class="form-label">Date of manufacture <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input name="product_year" id="year" type="date" class="form-control"
+                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_year']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please select a date of manufacture.
+                    </div>
                 </div>
 
 
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_quantity" type="text" class="form-control" placeholder="Enter Quantity"
-                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_quantity']) : ''; ?>">
+                    <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity"
+                        value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_quantity']) : ''; ?>" required min="0">
+                    <div class="invalid-feedback">
+                        Please enter a quantity (0 or more).
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>

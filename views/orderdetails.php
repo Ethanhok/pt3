@@ -25,8 +25,7 @@ ob_start();
         <hr>
         <form action="<?= BASE_URL ?>orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <input type="hidden" name="order_num" value="<?= htmlspecialchars($order['fld_order_num']) ?>">
-            <div class="row g-3">
-                <div class="col-md-8">
+            <div class="col-md-8">
                     <label for="product_num" class="form-label">Product <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="product_num" id="product_num" class="form-select" required>
                         <option value="">Select Product</option>
@@ -34,10 +33,16 @@ ob_start();
                             <option value="<?= htmlspecialchars($product['fld_product_num']) ?>" <?= (($adetail['fld_product_num'] ?? '') == $product['fld_product_num']) ? 'selected' : '' ?>><?= htmlspecialchars($product['fld_product_name']) ?> (Stock = <?= htmlspecialchars($product['fld_product_quantity']) ?>)</option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a product.
+                    </div>
                 </div>
                 <div class="col-md-4">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="quantity" id="quantity" type="number" class="form-control" min="1" value="<?= htmlspecialchars($adetail['fld_order_detail_quantity'] ?? '1') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a valid quantity.
+                    </div>
                 </div>
             </div>
             <hr class="mt-4 mb-3">
